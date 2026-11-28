@@ -91,6 +91,15 @@ test("pages hydrate without console errors", async ({ page }) => {
   for (const path of ["/", "/privacy", "/support"]) {
     await page.goto(path, { waitUntil: "networkidle" });
   }
+  const documentRequests: string[] = [];
+  page.on("request", (request) => {
+    if (request.isNavigationRequest() && request.frame() === page.mainFrame()) {
+      documentRequests.push(request.url());
+    }
+  });
+  await page.getByRole("main").getByRole("link", { name: "Privacy policy" }).click();
+  await expect(page).toHaveURL(/\/privacy$/);
+  expect(documentRequests).toEqual([]);
   expect(errors).toEqual([]);
 });
 
