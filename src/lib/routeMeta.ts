@@ -41,6 +41,13 @@ const STATIC_ROUTES: RouteMeta[] = [
     ogImage: OG_IMAGE_PATH,
     ogImageAlt: SITE_OG_ALT,
   },
+  {
+    path: "/support",
+    title: `Support | ${siteMeta.name}`,
+    description: "How to get help with Alastack software and apps.",
+    ogImage: OG_IMAGE_PATH,
+    ogImageAlt: SITE_OG_ALT,
+  },
 ];
 
 const NOT_FOUND_META: RouteMeta = {
@@ -99,6 +106,27 @@ export function applyRouteMeta(html: string, meta: RouteMeta, origin: string = S
   out = replaceOrThrow(out, /<meta name="twitter:description" content="[^"]*" \/>/, `<meta name="twitter:description" content="${descAttr}" />`, "twitter:description");
   out = replaceOrThrow(out, /<meta name="twitter:image" content="[^"]*" \/>/, `<meta name="twitter:image" content="${escapeAttr(ogImage)}" />`, "twitter:image");
   return out;
+}
+
+export function organizationJsonLd(origin: string = SITE_ORIGIN): string {
+  return JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: siteMeta.name,
+    legalName: siteMeta.legalName,
+    url: origin,
+    logo: `${origin}/icon-512.png`,
+    email: siteMeta.email,
+    contactPoint: [
+      {
+        "@type": "ContactPoint",
+        contactType: "customer support",
+        email: siteMeta.email,
+        url: `${origin}/support`,
+        availableLanguage: ["English"],
+      },
+    ],
+  }).replace(/</g, "\\u003c");
 }
 
 export function buildSitemap(origin: string = SITE_ORIGIN): string {
