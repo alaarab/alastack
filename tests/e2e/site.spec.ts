@@ -5,7 +5,32 @@ test("home states the company and what it builds", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Business systems, built and run.");
   await expect(page.getByRole("heading", { level: 2, name: "What we build" })).toBeVisible();
   await expect(page.getByRole("heading", { level: 2, name: "Company" })).toBeVisible();
-  await expect(page.getByRole("link", { name: "hello@alastack.com" }).first()).toBeVisible();
+  await expect(page.getByRole("link", { name: "support@alastack.com" }).first()).toBeVisible();
+});
+
+test("support page provides a public support email", async ({ page }) => {
+  const response = await page.goto("/support");
+  expect(response?.status()).toBe(200);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Support");
+  const email = page.getByRole("main").getByRole("link", { name: "support@alastack.com" });
+  await expect(email).toBeVisible();
+  await expect(email).toHaveAttribute("href", "mailto:support@alastack.com");
+});
+
+test("sitemap lists the support page", async ({ request }) => {
+  const response = await request.get("/sitemap.xml");
+  expect(response.status()).toBe(200);
+  const origin = process.env.SITE_ORIGIN ?? "https://alastack.com";
+  expect(await response.text()).toContain(`<loc>${origin}/support</loc>`);
+});
+
+test("home publishes the organization support contact", async ({ page }) => {
+  await page.goto("/");
+  const script = page.locator('head script[type="application/ld+json"]');
+  await expect(script).toBeAttached();
+  const organization = JSON.parse(await script.textContent() ?? "");
+  expect(organization["@type"]).toBe("Organization");
+  expect(organization.contactPoint[0].email).toBe("support@alastack.com");
 });
 
 test("legal pages are prerendered", async ({ page }) => {
@@ -63,9 +88,18 @@ test("pages hydrate without console errors", async ({ page }) => {
     if (message.type() === "error") errors.push(message.text());
   });
   page.on("pageerror", (error) => errors.push(error.message));
-  for (const path of ["/", "/privacy"]) {
+  for (const path of ["/", "/privacy", "/support"]) {
     await page.goto(path, { waitUntil: "networkidle" });
   }
+  const documentRequests: string[] = [];
+  page.on("request", (request) => {
+    if (request.isNavigationRequest() && request.frame() === page.mainFrame()) {
+      documentRequests.push(request.url());
+    }
+  });
+  await page.getByRole("main").getByRole("link", { name: "Privacy policy" }).click();
+  await expect(page).toHaveURL(/\/privacy$/);
+  expect(documentRequests).toEqual([]);
   expect(errors).toEqual([]);
 });
 
