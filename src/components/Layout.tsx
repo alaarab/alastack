@@ -31,7 +31,7 @@ export function Layout({ children }: { children: ReactNode }) {
           <nav className={styles.footerNav} aria-label="Legal">
             <Link to="/privacy">Privacy</Link>
             <Link to="/terms">Terms</Link>
-            <a href={`mailto:${siteMeta.email}`}>{siteMeta.email}</a>
+            <a href={`mailto:${siteMeta.supportEmail}`}>{siteMeta.supportEmail}</a>
           </nav>
         </div>
       </footer>
