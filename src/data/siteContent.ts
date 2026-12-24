@@ -2,12 +2,14 @@ import type { Area, Product } from "../types";
 
 export const siteMeta = {
   name: "Alastack",
-  legalName: "Alastack LLC",
+  // "Alastack LLC" once the LLC is formed; every page reads it from here.
+  legalName: "Alastack",
   domain: "alastack.com",
   tagline: "Business systems, built and run.",
   intro:
     "Alastack develops and operates business software: financial systems, ERP, service management platforms, applications, and custom tooling.",
-  email: "support@alastack.com",
+  /** The one public address: contact, support, legal notices and privacy requests. */
+  supportEmail: "support@alastack.com",
   founder: { name: "Ala Arab", href: "https://alaarab.com" },
 };
 

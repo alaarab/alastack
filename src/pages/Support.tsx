@@ -14,7 +14,7 @@ export function Support() {
         <PageHead title="Support" />
         <div className={`${styles.prose} ${styles.proseNarrow}`}>
           <p>
-            For help with any Alastack product or app, email <a href={`mailto:${siteMeta.email}`}>{siteMeta.email}</a>.
+            For help with any Alastack product or app, email <a href={`mailto:${siteMeta.supportEmail}`}>{siteMeta.supportEmail}</a>.
           </p>
           <p>Include the product or app name, its version, your device and operating system, and what happened.</p>
           <p>We reply by email, typically within two business days.</p>

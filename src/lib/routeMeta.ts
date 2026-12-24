@@ -116,12 +116,12 @@ export function organizationJsonLd(origin: string = SITE_ORIGIN): string {
     legalName: siteMeta.legalName,
     url: origin,
     logo: `${origin}/icon-512.png`,
-    email: siteMeta.email,
+    email: siteMeta.supportEmail,
     contactPoint: [
       {
         "@type": "ContactPoint",
         contactType: "customer support",
-        email: siteMeta.email,
+        email: siteMeta.supportEmail,
         url: `${origin}/support`,
         availableLanguage: ["English"],
       },

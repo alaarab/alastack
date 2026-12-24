@@ -17,7 +17,7 @@ export function Layout({ children }: { children: ReactNode }) {
             {siteMeta.name}
           </Link>
           <nav className={styles.nav} aria-label="Primary">
-            <a href={`mailto:${siteMeta.email}`}>Contact</a>
+            <a href={`mailto:${siteMeta.supportEmail}`}>Contact</a>
           </nav>
         </div>
       </header>
@@ -32,7 +32,7 @@ export function Layout({ children }: { children: ReactNode }) {
             <Link to="/privacy">Privacy</Link>
             <Link to="/terms">Terms</Link>
             <Link to="/support">Support</Link>
-            <a href={`mailto:${siteMeta.email}`}>{siteMeta.email}</a>
+            <a href={`mailto:${siteMeta.supportEmail}`}>{siteMeta.supportEmail}</a>
           </nav>
         </div>
       </footer>

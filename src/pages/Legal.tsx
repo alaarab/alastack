@@ -4,7 +4,7 @@ import { siteMeta } from "../data/siteContent";
 import { useDocumentTitle } from "../lib/useDocumentTitle";
 import styles from "../styles/Site.module.css";
 
-const UPDATED = "September 15, 2026";
+const UPDATED = "December 16, 2026";
 
 function Privacy() {
   return (
@@ -13,7 +13,7 @@ function Privacy() {
       <p>
         This website does not use cookies, analytics, or tracking scripts. Our web server keeps standard access logs
         (IP address, requested page, browser type, timestamp) for security and operational purposes; these are
-        retained for a limited period and not shared.
+        kept for at most 30 days and not shared.
       </p>
       <h2>Email</h2>
       <p>
@@ -28,7 +28,13 @@ function Privacy() {
       <h2>Your rights</h2>
       <p>
         You can ask what information we hold about you, or ask us to delete it, by emailing{" "}
-        <a href={`mailto:${siteMeta.email}`}>{siteMeta.email}</a>.
+        <a href={`mailto:${siteMeta.supportEmail}`}>{siteMeta.supportEmail}</a>.
+      </p>
+      <h2>Where data is processed</h2>
+      <p>
+        This site is hosted in the United States. If you visit from the EU or UK, any personal data in our logs is
+        transferred to the US under the European Commission&rsquo;s standard contractual clauses with our hosting
+        provider. We have not appointed an EU or UK representative, as the site is not directed at those regions.
       </p>
       <h2>Changes</h2>
       <p>We will update this page if our practices change. The date above reflects the last revision.</p>
@@ -61,9 +67,16 @@ function Terms() {
         of errors. To the extent permitted by law, {siteMeta.legalName} is not liable for loss arising from use of this
         site.
       </p>
+      <h2>Governing law</h2>
+      <p>
+        These terms are governed by the laws of the State of California, United States, and disputes go to the
+        state and federal courts in California, unless the law where you live gives you the right to bring them at
+        home.
+      </p>
       <h2>Contact</h2>
       <p>
-        Questions about these terms go to <a href={`mailto:${siteMeta.email}`}>{siteMeta.email}</a>.
+        Questions about these terms, and copyright notices, go to{" "}
+        <a href={`mailto:${siteMeta.supportEmail}`}>{siteMeta.supportEmail}</a>.
       </p>
     </>
   );
