@@ -61,7 +61,7 @@ export function Home() {
             </p>
             <p>
               For licensing, partnership, or press, email{" "}
-              <a href={`mailto:${siteMeta.email}`}>{siteMeta.email}</a>.
+              <a href={`mailto:${siteMeta.supportEmail}`}>{siteMeta.supportEmail}</a>.
             </p>
         </div>
       </section>

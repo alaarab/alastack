@@ -17,7 +17,7 @@ export function Layout({ children }: { children: ReactNode }) {
             {siteMeta.name}
           </Link>
           <nav className={styles.nav} aria-label="Primary">
-            <a href={`mailto:${siteMeta.email}`}>Contact</a>
+            <a href={`mailto:${siteMeta.supportEmail}`}>Contact</a>
           </nav>
         </div>
       </header>
@@ -28,9 +28,10 @@ export function Layout({ children }: { children: ReactNode }) {
           <p suppressHydrationWarning>
             © {new Date().getFullYear()} {siteMeta.legalName}. All rights reserved.
           </p>
-          <nav className={styles.footerNav} aria-label="Legal">
+          <nav className={styles.footerNav} aria-label="Footer">
             <Link to="/privacy">Privacy</Link>
             <Link to="/terms">Terms</Link>
+            <Link to="/support">Support</Link>
             <a href={`mailto:${siteMeta.supportEmail}`}>{siteMeta.supportEmail}</a>
           </nav>
         </div>

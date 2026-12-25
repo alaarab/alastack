@@ -37,6 +37,7 @@ if (isProd) {
       "/": () => html(join(DIST, "index.html")),
       "/privacy": () => html(join(DIST, "privacy", "index.html")),
       "/terms": () => html(join(DIST, "terms", "index.html")),
+      "/support": () => html(join(DIST, "support", "index.html")),
       "/*": async (req) => {
         const url = new URL(req.url);
         const pathname = url.pathname;

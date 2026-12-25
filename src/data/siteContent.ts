@@ -8,8 +8,7 @@ export const siteMeta = {
   tagline: "Business systems, built and run.",
   intro:
     "Alastack develops and operates business software: financial systems, ERP, service management platforms, applications, and custom tooling.",
-  email: "hello@alastack.com",
-  /** Legal notices, privacy requests and support. */
+  /** The one public address: contact, support, legal notices and privacy requests. */
   supportEmail: "support@alastack.com",
   founder: { name: "Ala Arab", href: "https://alaarab.com" },
 };

@@ -4,7 +4,7 @@
  * `bun build` (see package.json) or standalone via `bun run prerender`.
  */
 import { join } from "node:path";
-import { allRoutes, applyRouteMeta, buildRobots, buildSitemap, notFoundMeta, type RouteMeta } from "../src/lib/routeMeta";
+import { allRoutes, applyRouteMeta, buildRobots, buildSitemap, notFoundMeta, organizationJsonLd, type RouteMeta } from "../src/lib/routeMeta";
 
 const repoRoot = join(import.meta.dir, "..");
 const distDir = join(repoRoot, "dist");
@@ -17,7 +17,8 @@ if (!(await templateFile.exists())) {
 const FONT_PRELOAD = '<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />';
 const shell = await templateFile.text();
 if (!shell.includes("</head>")) throw new Error("prerender: could not find </head> in dist/index.html.");
-const template = shell.replace("</head>", `${FONT_PRELOAD}</head>`);
+const organization = `<script type="application/ld+json">${organizationJsonLd()}</script>`;
+const template = shell.replace("</head>", () => `${FONT_PRELOAD}${organization}</head>`);
 
 const serverEntry = join(repoRoot, "ssr-build", "entry-server.js");
 if (!(await Bun.file(serverEntry).exists())) {
