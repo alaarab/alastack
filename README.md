@@ -13,4 +13,4 @@ bun dev          # http://localhost:3000 with HMR
 
 ## Deploying
 
-Merging to `main` deploys. gitboy.dev picks up the new commit from GitHub within about 30 seconds and runs `deploy_production` (`.gitboy.yml`): the alastack server builds that commit with its pinned Bun, switches `~/apps/alastack/current`, checks that `/` serves the new build, and rolls back by itself if it doesn't. To roll back by hand, open gitboy.dev/alaarab/alastack → Environments → production and Redeploy an earlier deployment. Setup and the by-hand path: github.com/alaarab/infra.
+Production runs in the k3s cluster and is deployed by hand from the infra repo (`k8s/apps/alastack`). Merging to `main` does not deploy; a CI deploy comes back when a cluster deploy runner with access to this app exists.
