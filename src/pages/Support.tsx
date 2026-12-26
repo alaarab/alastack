@@ -17,7 +17,7 @@ export function Support() {
             For help with any Alastack product or app, email <a href={`mailto:${siteMeta.supportEmail}`}>{siteMeta.supportEmail}</a>.
           </p>
           <p>Include the product or app name, its version, your device and operating system, and what happened.</p>
-          <p>We reply by email, typically within two business days.</p>
+          <p>We read and answer every message.</p>
           <p>
             <Link to="/privacy">Privacy policy</Link> and <Link to="/terms">Terms of use</Link>
           </p>
